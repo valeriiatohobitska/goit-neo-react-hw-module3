@@ -1,0 +1,26 @@
+.container {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.title {
+  margin: 0 0 24px;
+  font-size: 48px;
+  line-height: 1.05;
+}
+
+.searchSection {
+  margin-bottom: 24px;
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 28px 16px;
+  }
+
+  .title {
+    font-size: 38px;
+  }
+}
