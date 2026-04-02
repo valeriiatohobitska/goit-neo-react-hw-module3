@@ -1,22 +1,9 @@
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import { nanoid } from "nanoid";
-import * as Yup from "yup";
+import { contactFormSchema } from "./contactFormSchema";
 import css from "./ContactForm.module.css";
 
-const ContactSchema = Yup.object({
-  name: Yup.string()
-    .trim()
-    .min(3, "Must be at least 3 characters")
-    .max(50, "Must be at most 50 characters")
-    .required("This field is required"),
-  number: Yup.string()
-    .trim()
-    .min(3, "Must be at least 3 characters")
-    .max(50, "Must be at most 50 characters")
-    .required("This field is required"),
-});
-
-const initialValues = {
+export const initialValues = {
   name: "",
   number: "",
 };
@@ -35,7 +22,7 @@ function ContactForm({ onAddContact }) {
   return (
     <Formik
       initialValues={initialValues}
-      validationSchema={ContactSchema}
+      validationSchema={contactFormSchema}
       onSubmit={handleSubmit}
     >
       <Form className={css.form}>
